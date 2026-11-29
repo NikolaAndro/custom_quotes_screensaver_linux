@@ -173,11 +173,11 @@ Modify `--delay=86400` to the number of seconds you want the quote to remain.
 
 ## 7. Customizing
 
-The quote font is set to 48 pixels in `quote_saver_osd.sh`. To make it
-larger or smaller, change `48` in the font specification:
+The quote font is set to 64 pixels in `quote_saver_osd.sh`. To make it
+larger or smaller, change `64` in the font specification:
 
 ```
--*-*-medium-r-normal--48-*-*-*-*-*-iso8859-1
+-*-*-medium-r-normal--64-*-*-*-*-*-iso8859-1
 
 ```
 
