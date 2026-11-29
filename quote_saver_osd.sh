@@ -66,7 +66,7 @@ while true; do
     --pos=middle \
     --align=center \
     --delay=300 \
-    --font="-misc-fixed-medium-r-normal--30-*-*-*-*-*-iso8859-1" \
+    --font="-*-*-medium-r-normal--48-*-*-*-*-*-iso8859-1" \
     --shadow=1 \
     --outline=1 &
   OSD_PID=$!

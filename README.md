@@ -173,20 +173,13 @@ Modify `--delay=86400` to the number of seconds you want the quote to remain.
 
 ## 7. Customizing
 
-If you want to change the font, look into the line in the scrip:
+The quote font is set to 48 pixels in `quote_saver_osd.sh`. To make it
+larger or smaller, change `48` in the font specification:
 
 ```
--misc-fixed-medium-r-normal--30-*-*-*-*-*-iso8859-1
-│      │     │     │      │  │ │ │ │ │   └── character encoding
-│      │     │     │      │  │ │ │ │ └──── pixel aspect (wildcard)
-│      │     │     │      │  │ │ │ └────── point size (wildcard)
-│      │     │     │      │  │ │ └──────── orientation (wildcard)
-│      │     │     │      │  │ └────────── weight (wildcard)
-│      │     │     │      │  └──────────── pitch (wildcard)
-│      │     │     │      └─────────────── height in pixels (30)
-│      │     │     └────────────────────── average width (“normal”)
-│      │     └──────────────────────────── slant (“r” = roman/upright)
-│      └────────────────────────────────── weight (“medium”)
-└──────────────────────────────────────── foundry/family (“misc-fixed”)
+-*-*-medium-r-normal--48-*-*-*-*-*-iso8859-1
 
 ```
+
+After changing the script, copy it to the location configured in XScreenSaver
+(for example, `~/bin/quote_saver_osd.sh`) and restart the screensaver.
