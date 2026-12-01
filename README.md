@@ -13,6 +13,13 @@ sudo apt update
 sudo apt install xscreensaver xscreensaver-demo xosd-bin
 ```
 
+On GNOME Wayland, install `gjs` so the screensaver can use GNOME's
+activity notifications to wake on keyboard and mouse input.
+
+```bash
+sudo apt install gjs
+```
+
 ## 2. Prepare your quotes file
 
 Create a file at `~/quotes.txt`.
@@ -157,7 +164,10 @@ Now, every time you log in, xss-lock will launch in the background, watching for
 
     2. Launches osd_cat centered on each monitor’s screen for 24 h.
 
-    3. Waits until you dismiss the screensaver—on deactivate XScreenSaver sends SIGTERM, which kills osd_cat and exits.
+    3. Waits until you dismiss the screensaver. On GNOME Wayland, the script
+       relays GNOME's activity notification to XScreenSaver, which handles
+       dismissal and the password prompt when locked. When XScreenSaver sends
+       SIGTERM, the script stops the display, timer, and activity watch.
 
 ## 6. Troubleshooting
 

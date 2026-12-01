@@ -35,12 +35,39 @@ echo "$idx" > "$STATEFILE"
 quote="${quotes[$idx]}"
 
 
-# 3) Trap TERM and forward it to osd_cat
+# Stop the display, timer, and activity watch when XScreenSaver exits.
 cleanup() {
-  [[ -n "$OSD_PID" ]] && kill "$OSD_PID" 2>/dev/null
+  for pid in "${OSD_PID:-}" "${SLEEP_PID:-}" "${ACTIVITY_PID:-}"; do
+    [[ -n "$pid" ]] && kill "$pid" 2>/dev/null
+  done
   exit 0
 }
 trap cleanup SIGTERM SIGINT
+
+# On GNOME Wayland, keyboard activity may never reach XScreenSaver via Xwayland.
+# Ask Mutter to notify us once when the user becomes active.
+if [[ ${XDG_SESSION_TYPE:-} == wayland && ${XDG_CURRENT_DESKTOP:-} == *GNOME* ]] &&
+   command -v gjs >/dev/null; then
+  gjs -c '
+    const { Gio, GLib } = imports.gi;
+    const monitor = Gio.DBusProxy.new_for_bus_sync(
+        Gio.BusType.SESSION, Gio.DBusProxyFlags.DO_NOT_LOAD_PROPERTIES,
+        null, "org.gnome.Mutter.IdleMonitor", "/org/gnome/Mutter/IdleMonitor/Core",
+        "org.gnome.Mutter.IdleMonitor", null);
+    const loop = new GLib.MainLoop(null, false);
+    monitor.connect("g-signal", (_proxy, _sender, signal, parameters) => {
+        if (signal === "WatchFired" && parameters.deepUnpack()[0] === watchId) {
+            GLib.spawn_sync(null, ["xscreensaver-command", "-deactivate"],
+                null, GLib.SpawnFlags.SEARCH_PATH, null);
+            loop.quit();
+        }
+    });
+    const [watchId] = monitor.call_sync("AddUserActiveWatch", null,
+        Gio.DBusCallFlags.NO_AUTO_START, 3000, null).deepUnpack();
+    loop.run();
+  ' &
+  ACTIVITY_PID=$!
+fi
 
 # 4) Cycle forever
 idx=0
